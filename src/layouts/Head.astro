@@ -1,0 +1,46 @@
+---
+import { headSetting } from "../shared/index.ts"
+---
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content={headSetting.description} />
+  <meta name="robots" content="index, follow" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta name="generator" content={Astro.generator} />
+  <title>{headSetting.title}</title>
+
+   <!-- 語系 -->
+   <meta http-equiv="Content-Language" content={headSetting.lang} />
+   {headSetting.hreflang.map((item) => (
+     <link rel="alternate" hreflang={item.lang} href={item.url} />
+   ))}
+ 
+   <!-- Canonical -->
+   <link rel="canonical" href={headSetting.url} />
+ 
+   <!-- Favicon -->
+   <link rel="icon" type="image/png" href="/favicon.png" />
+   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+ 
+   <!-- Open Graph -->
+   <meta property="og:type" content="website" />
+   <meta property="og:title" content={headSetting.title} />
+   <meta property="og:description" content={headSetting.description} />
+   <meta property="og:image" content={headSetting.image} />
+   <meta property="og:url" content={headSetting.url} />
+ 
+   <!-- Twitter -->
+   <meta name="twitter:card" content="summary_large_image" />
+   <meta name="twitter:title" content={headSetting.title} />
+   <meta name="twitter:description" content={headSetting.description} />
+   <meta name="twitter:image" content={headSetting.image} />
+ 
+   <!-- JSON-LD 結構化資料 -->
+   {headSetting.structuredData && (
+     <script type="application/ld+json">
+       {JSON.stringify(structuredData)}
+     </script>
+   )}
+</head>
